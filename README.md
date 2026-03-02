@@ -28,18 +28,21 @@ This project demonstrates a structured test automation architecture using:
 
 ## 📁 Project Structure
 
+## 📁 Project Structure
+
+```text
 selenium-pytest-ui-framework/
 │
 ├── pages/
-│ ├── base_page.py
-│ ├── login_page.py
-│ └── inventory_page.py
+│   ├── base_page.py
+│   ├── login_page.py
+│   └── inventory_page.py
 │
 ├── tests/
-│ └── test_login.py
+│   └── test_login.py
 │
 ├── utils/
-│ └── logger.py
+│   └── logger.py
 │
 ├── screenshots/
 ├── logs/
@@ -49,6 +52,7 @@ selenium-pytest-ui-framework/
 ├── pytest.ini
 ├── requirements.txt
 └── .env
+```
 
 ---
 
@@ -68,13 +72,23 @@ A BasePage layer centralizes:
 
 This ensures maintainability and reduces code duplication.
 
-Test Layer
-↓
-Page Objects
-↓
-BasePage (abstraction layer)
-↓
-Selenium WebDriver
+```text
+┌──────────────────────┐
+│      Test Layer      │
+└──────────┬───────────┘
+           ↓
+┌──────────────────────┐
+│     Page Objects     │
+└──────────┬───────────┘
+           ↓
+┌──────────────────────┐
+│      BasePage        │
+└──────────┬───────────┘
+           ↓
+┌──────────────────────┐
+│   Selenium Driver    │
+└──────────────────────┘
+```
 
 ---
 
@@ -96,7 +110,8 @@ Run in parallel
 pytest -n 2
 ```
 
-⚙️ Configuration
+⚙️ Configuration 
+
 Environment variables are controlled via .env file:
 
 BASE_URL=https://www.saucedemo.com/
@@ -105,6 +120,7 @@ HEADLESS=true
 Headless mode can be toggled without changing test code.
 
 📸 Debugging Features
+
 Automatic screenshot on test failure
 Execution logs stored in logs/test_execution.log
 
